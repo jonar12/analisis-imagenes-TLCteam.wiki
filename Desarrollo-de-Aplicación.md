@@ -25,50 +25,7 @@
 ## 2. Arquitectura del sistema
 
 ```
-┌─────────────────────────────────────────┐
-│              NAVEGADOR (React)           │
-│                                         │
-│  ┌──────────┐   ┌──────────────────┐    │
-│  │ Formulario│──▶│  processImages() │    │
-│  │  (form)  │   │  fetch POST      │    │
-│  └──────────┘   └────────┬─────────┘    │
-│                          │              │
-└──────────────────────────┼──────────────┘
-                           │ FormData (images + options JSON)
-                           ▼
-┌─────────────────────────────────────────┐
-│           FASTAPI (Python)              │
-│                                         │
-│  POST /img/compiler                     │
-│  ┌──────────────────────────────────┐   │
-│  │ 1. Valida imágenes y opciones    │   │
-│  │ 2. Guarda BMP en /input/         │   │
-│  │ 3. Compila main_threads.c (gcc)  │   │
-│  │ 4. Ejecuta binario con args      │   │
-│  │ 5. Lee /img/*.bmp generados      │   │
-│  │ 6. Retorna JSON con métricas     │   │
-│  └──────────────────────────────────┘   │
-│                                         │
-│  POST /img/download-results             │
-│  ┌──────────────────────────────────┐   │
-│  │ Lee archivos en /img/            │   │
-│  │ Empaqueta en ZIP                 │   │
-│  │ Retorna StreamingResponse        │   │
-│  └──────────────────────────────────┘   │
-│                                         │
-│  GET /processed/{filename}  (static)    │
-└─────────────────────────────────────────┘
-                           │
-                           ▼
-┌─────────────────────────────────────────┐
-│     BINARIO C (main_threads.exe/.out)   │
-│                                         │
-│  Recibe: n_imgs, flags, kernels,        │
-│           threads, input_dir            │
-│  Lee:    /input/imagen_N.bmp            │
-│  Escribe: /img/imgN_<transform>.bmp     │
-│  Imprime: tiempo de ejecución (stdout)  │
-└─────────────────────────────────────────┘
+<img width="443" height="950" alt="estructura" src="https://github.com/user-attachments/assets/4d77e8cb-ec30-4761-8435-1b8c3aa5d642" />
 ```
 ---
 
@@ -109,23 +66,7 @@ Todo el estado vive en el componente `App()` mediante hooks de React:
 ### 5.1 Flujo de carga de imágenes
 
 ```
-Usuario hace clic en dropzone  ─────────────────────────────┐
-                                                             │
-                                            fileInputRef.current.click()
-                                                             │
-Usuario selecciona archivos  ◄───────────── Selector nativo del SO
-                                                             │
-                                     onChange → addFiles(fileList)
-                                                             │
-                          ┌──────────────────────────────────┤
-                          │         addFiles()               │
-                          │                                  │
-                          │  Filtrar .bmp ──── Error si hay  │
-                          │                   no-.bmp        │
-                          │  Deduplicar                      │
-                          │  Cortar a 10 ── Error si excede  │
-                          │  setFiles([...])                 │
-                          └──────────────────────────────────┘
+<img width="678" height="456" alt="Carga de imagenes" src="https://github.com/user-attachments/assets/94dcf301-f08f-4ae6-9a47-c0d6da3936a2" />
 ```
 
 *También funciona con Drag & Drop directo al área de dropzone.*
@@ -135,38 +76,7 @@ Usuario selecciona archivos  ◄───────────── Selector
 ### 6.2 Flujo de procesamiento (modo simple)
 
 ```
-Usuario hace clic en "Procesar" (submit del form)
-            │
-            ▼
-      processImages()
-            │
-            ├─ Validar: ¿files.length > 0?         → Error si no
-            ├─ Validar: ¿selectedTransforms > 0?   → Error si no
-            │
-            ├─ threadList = [threads]   (ej: [12])
-            ├─ setStatus("running")
-            ├─ setActiveThread(12)
-            │
-            ▼
-      runCompiler(12, selectedLabels)
-            │
-            ├─ Construye FormData con files + options JSON
-            ├─ performance.now() → clientStart
-            ├─ fetch POST → /img/compiler
-            │
-            │          [BACKEND]
-            │     Compila + ejecuta C
-            │     Retorna JSON con métricas e imágenes
-            │
-            ├─ Calcula clientSeconds
-            ├─ Extrae executionTime del JSON
-            └─ Retorna objeto {run}
-                        │
-                        ▼
-              setLastRun(run)
-              setHistory([...history, run].slice(-12))
-              setStatus("done")
-              setActiveThread(null)
+<img width="558" height="263" alt="procesamiento modo simple" src="https://github.com/user-attachments/assets/580ead06-9e14-41c0-8977-eebcb78fae71" />
 ```
 
 ---
@@ -174,41 +84,7 @@ Usuario hace clic en "Procesar" (submit del form)
 ### 6.3 Flujo de procesamiento (modo comparación)
 
 ```
-threadMode === "compare"
-            │
-            ▼
-      processImages()
-            │
-            ├─ threadList = [6, 12, 18]
-            ├─ setStatus("running")
-            │
-            ├─ Para threadCount = 6:
-            │       setActiveThread(6)
-            │       runCompiler(6, ...) → run_6
-            │
-            ├─ Para threadCount = 12:
-            │       setActiveThread(12)
-            │       runCompiler(12, ...) → run_12
-            │
-            ├─ Para threadCount = 18:
-            │       setActiveThread(18)
-            │       runCompiler(18, ...) → run_18
-            │
-            ▼
-      createComparisonRun([run_6, run_12, run_18])
-            │
-            ├─ bestRun = run con menor executionTime
-            ├─ Retorna objeto combinado:
-            │     executionTime → bestRun.executionTime
-            │     totalExecutionTime → suma de los 3
-            │     bestThread → bestRun.threads
-            │     outputImages → last run (run_18)
-            │     comparison → [run_6, run_12, run_18]
-            │
-            ▼
-      setLastRun(comparisonRun)
-      setHistory([...history, run_6, run_12, run_18].slice(-12))
-      setStatus("done")
+<img width="413" height="409" alt="procesamiento comparacion" src="https://github.com/user-attachments/assets/d5c57b7a-8acc-4f71-9eed-c11e81a9ffa2" />
 ```
 
 ---
@@ -216,28 +92,7 @@ threadMode === "compare"
 ### 6.4 Flujo de descarga de resultados
 
 ```
-Usuario hace clic en botón "ZIP"
-            │
-            ▼
-      downloadResults()
-            │
-            ├─ Verifica lastRun.outputImages.length > 0
-            ├─ setDownloadStatus("running")
-            │
-            ├─ POST /img/download-results
-            │       body: JSON array de filenames
-            │
-            │          [BACKEND]
-            │     Lee cada archivo de /img/
-            │     Empaqueta en ZIP con zipfile
-            │     StreamingResponse
-            │
-            ├─ response.blob() → Blob ZIP
-            ├─ URL.createObjectURL(blob) → URL temporal
-            ├─ Crea <a download="resultados_tlc_{timestamp}.zip">
-            ├─ link.click() → descarga en el navegador
-            ├─ link.remove() + URL.revokeObjectURL()
-            └─ setDownloadStatus("done")
+<img width="363" height="589" alt="descarga de resultados" src="https://github.com/user-attachments/assets/95635af7-17ed-433f-9a1c-7f0a20d04e8d" />
 ```
 
 ---
@@ -245,14 +100,7 @@ Usuario hace clic en botón "ZIP"
 ### 5.5 Flujo de limpieza (Reset)
 
 ```
-Usuario hace clic en "Limpiar"
-            │
-            ▼
-      resetRun()
-            │
-            └─ Restaura todos los valores de estado a sus
-               valores iniciales (ver tabla de estado global)
-               → La UI regresa a su estado inicial completo
+<img width="423" height="612" alt="limpieza" src="https://github.com/user-attachments/assets/0867b8b1-f979-47bf-b736-0dc266bf62b2" />
 ```
 ---
 
