@@ -24,9 +24,7 @@
 
 ## 2. Arquitectura del sistema
 
-```
 <img width="443" height="950" alt="estructura" src="https://github.com/user-attachments/assets/4d77e8cb-ec30-4761-8435-1b8c3aa5d642" />
-```
 ---
 
 ## 3. Frontend — Componentes y elementos gráficos (Fotos)
@@ -65,43 +63,32 @@ Todo el estado vive en el componente `App()` mediante hooks de React:
 
 ### 5.1 Flujo de carga de imágenes
 
-```
 <img width="678" height="456" alt="Carga de imagenes" src="https://github.com/user-attachments/assets/94dcf301-f08f-4ae6-9a47-c0d6da3936a2" />
-```
-
-*También funciona con Drag & Drop directo al área de dropzone.*
 
 ---
 
 ### 6.2 Flujo de procesamiento (modo simple)
 
-```
 <img width="558" height="263" alt="procesamiento modo simple" src="https://github.com/user-attachments/assets/580ead06-9e14-41c0-8977-eebcb78fae71" />
-```
 
 ---
 
 ### 6.3 Flujo de procesamiento (modo comparación)
 
-```
 <img width="413" height="409" alt="procesamiento comparacion" src="https://github.com/user-attachments/assets/d5c57b7a-8acc-4f71-9eed-c11e81a9ffa2" />
-```
 
 ---
 
 ### 6.4 Flujo de descarga de resultados
 
-```
 <img width="363" height="589" alt="descarga de resultados" src="https://github.com/user-attachments/assets/95635af7-17ed-433f-9a1c-7f0a20d04e8d" />
-```
 
 ---
 
 ### 5.5 Flujo de limpieza (Reset)
 
-```
 <img width="423" height="612" alt="limpieza" src="https://github.com/user-attachments/assets/0867b8b1-f979-47bf-b736-0dc266bf62b2" />
-```
+
 ---
 
 ## 6. Backend
