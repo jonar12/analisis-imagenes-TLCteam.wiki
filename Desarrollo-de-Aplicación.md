@@ -3,7 +3,46 @@ El siguiente video es una demostración funcional del programa desarrollado, mos
 
 [Video Demo - Transformación de imágenes](https://youtu.be/4E_8bAnhY8A) 
 
-A continuación, se encuentra la documentación de todas las partes junto a su flujo denro del programa.
+A continuación, se encuentra la instalación y su documentación de todas las partes del codigo junto a su flujo dentro del programa.
+
+## Ejecución del proyecto
+
+Sigue estos pasos para correr el proyecto de manera local:
+
+### Frontend
+
+1. Abre una terminal.
+2. Navega al directorio `frontend`.
+```bash
+cd frontend
+```
+3. Ejecuta el siguiente comando:
+
+```bash
+npm run dev
+```
+
+### Backend
+
+1. Abre otra terminal.
+2. Navega al directorio `backend`:
+
+```bash
+cd backend
+```
+3. Ejecuta el servidor con:
+
+```bash
+./venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+## Instalación de dependencias
+
+En caso de no tener las dependencias instaladas, ejecuta lo siguiente dentro del directorio `backend`:
+
+```bash
+pip install -r requirements.txt
+```
 
 ## 1. Descripción general
 
