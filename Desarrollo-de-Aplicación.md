@@ -1,3 +1,10 @@
+## Video demostración
+El siguiente video es una demostración funcional del programa desarrollado, mostrando todas sus características:
+
+[Video Demo - Transformación de imágenes](https://youtu.be/4E_8bAnhY8A) 
+
+A continuación, se encuentra la documentación de todas las partes junto a su flujo denro del programa.
+
 ## 1. Descripción general
 
 **TLC Image Lab** es una aplicación web de procesamiento de imágenes BMP en paralelo usando OpenMP. La aplicación permite:
