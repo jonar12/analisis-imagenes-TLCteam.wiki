@@ -9,6 +9,7 @@ cd frontend
 
 ```bash
 npm run dev
+```
 
 ## 1. Frontend — Componentes y elementos gráficos
 
@@ -222,7 +223,7 @@ Todos los tiempos se muestran con `toFixed(6)` segundos (precisión de microsegu
 Se muestra cuando `lastRun?.outputPath` existe. Muestra la ruta absoluta del directorio `/img/` en el servidor donde fueron escritos los archivos procesados.
 
 ---
-### 3.10 Galería de imágenes producidas
+### 1.10 Galería de imágenes producidas
 
 <img width="577" height="871" alt="image" src="https://github.com/user-attachments/assets/8ea8018d-7771-4721-80d7-248a9df57435" />
 
