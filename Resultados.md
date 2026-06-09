@@ -1,5 +1,6 @@
 
-## ## Capturas de pantalla de comandos ejecutados durante la demostracion
+
+## Capturas de pantalla de comandos ejecutados durante la demostracion
 <img width="2040" height="1150" alt="Screenshot From 2026-06-09 12-02-16" src="https://github.com/user-attachments/assets/185a98e1-9cc4-4f2a-9517-974b45549902" />
 <img width="2040" height="1150" alt="Screenshot From 2026-06-09 12-02-16" src="https://github.com/user-attachments/assets/185a98e1-9cc4-4f2a-9517-974b45549902" />
 <img width="2040" height="1150" alt="Screenshot From 2026-06-09 12-02-24" src="https://github.com/user-attachments/assets/1725c211-9c0c-4c1b-97d8-db15f3a406c2" />
